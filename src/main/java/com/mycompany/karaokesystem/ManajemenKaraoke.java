@@ -348,4 +348,13 @@ public class ManajemenKaraoke implements Serializable {
             return false;
         }
     }
+    
+    
+    public ArrayList<RoomKaraoke> getDaftarRoom() {
+        return new ArrayList<>(daftarRoom);
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(daftarPelanggan.values());
+    }
 }
