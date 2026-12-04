@@ -124,6 +124,7 @@ public class ManajemenKaraoke implements Serializable {
         if (id == null || id.trim().isEmpty()
                 || pelanggan.getNama() == null
                 || pelanggan.getNama().trim().isEmpty()) {
+
             throw new KaraokeException(
                     "ID dan nama pelanggan harus diisi."
             );
@@ -134,12 +135,40 @@ public class ManajemenKaraoke implements Serializable {
         }
 
         daftarPelanggan.put(id, pelanggan);
+
         System.out.println("Pelanggan berhasil ditambahkan.");
 
         catatAktivitas(
-                "Menambahkan pelanggan: " + pelanggan.getNama()
+                "Menambahkan pelanggan: "
+                + pelanggan.getNama()
                 + " (ID: " + id + ")"
         );
+    }
+
+    public void hapusPelanggan(String id)
+            throws KaraokeException {
+
+        if (id == null || id.trim().isEmpty()) {
+            throw new KaraokeException(
+                    "ID pelanggan tidak boleh kosong."
+            );
+        }
+
+        Pelanggan pelanggan = daftarPelanggan.remove(id);
+
+        if (pelanggan == null) {
+            throw new KaraokeException(
+                    "Pelanggan dengan ID " + id + " tidak ditemukan."
+            );
+        }
+
+        catatAktivitas(
+                "Menghapus pelanggan: "
+                + pelanggan.getNama()
+                + " (ID: " + id + ")"
+        );
+
+        simpanDataKeFile();
     }
 
     public Pelanggan cariPelanggan(String id)
@@ -162,7 +191,30 @@ public class ManajemenKaraoke implements Serializable {
         return pelanggan;
     }
 
+    public ArrayList<Pelanggan> cariPelangganNama(
+            String kataKunci) {
+
+        ArrayList<Pelanggan> hasil = new ArrayList<>();
+
+        if (kataKunci == null) {
+            kataKunci = "";
+        }
+
+        for (Pelanggan p : daftarPelanggan.values()) {
+            if (p.getIdPelanggan().toLowerCase()
+                    .contains(kataKunci.toLowerCase())
+                    || p.getNama().toLowerCase()
+                    .contains(kataKunci.toLowerCase())) {
+
+                hasil.add(p);
+            }
+        }
+
+        return hasil;
+    }
+
     public void lihatSemuaPelanggan() {
+
         if (daftarPelanggan.isEmpty()) {
             System.out.println("Belum ada data pelanggan.");
             return;
@@ -172,10 +224,9 @@ public class ManajemenKaraoke implements Serializable {
 
         for (Map.Entry<String, Pelanggan> data
                 : daftarPelanggan.entrySet()) {
-            System.out.println(
-                    "ID: " + data.getKey()
-                    + " | Nama: " + data.getValue().getNama()
-            );
+
+            data.getValue().tampilkanInfo();
+            System.out.println("-------------------------");
         }
 
         System.out.println(
@@ -184,6 +235,7 @@ public class ManajemenKaraoke implements Serializable {
     }
 
     public void isiDataAwal() throws KaraokeException {
+
         if (!daftarRoom.isEmpty() || !daftarPelanggan.isEmpty()) {
             return;
         }
@@ -209,10 +261,8 @@ public class ManajemenKaraoke implements Serializable {
     }
 
     public void catatAktivitas(String aktivitas) {
-        FileWriter writer = null;
 
-        try {
-            writer = new FileWriter(FILE_LOG, true);
+        try (FileWriter writer = new FileWriter(FILE_LOG, true)) {
 
             String waktu = new SimpleDateFormat(
                     "dd-MM-yyyy HH:mm:ss"
@@ -227,21 +277,11 @@ public class ManajemenKaraoke implements Serializable {
             System.out.println(
                     "Gagal mencatat aktivitas: " + e.getMessage()
             );
-
-        } finally {
-            if (writer != null) {
-                try {
-                    writer.close();
-                } catch (IOException e) {
-                    System.out.println(
-                            "Gagal menutup file log: " + e.getMessage()
-                    );
-                }
-            }
         }
     }
 
     public void bacaLogTransaksi() {
+
         File file = new File(FILE_LOG);
 
         if (!file.exists()) {
@@ -249,10 +289,7 @@ public class ManajemenKaraoke implements Serializable {
             return;
         }
 
-        Scanner pembaca = null;
-
-        try {
-            pembaca = new Scanner(file);
+        try (Scanner pembaca = new Scanner(file)) {
 
             System.out.println("\n=== RIWAYAT AKTIVITAS KARAOKE ===");
 
@@ -268,26 +305,17 @@ public class ManajemenKaraoke implements Serializable {
             System.out.println(
                     "Gagal membaca log: " + e.getMessage()
             );
-
-        } finally {
-            if (pembaca != null) {
-                pembaca.close();
-            }
         }
     }
 
     public void simpanDataKeFile() {
-        try {
-            FileOutputStream fileKeluar =
-                    new FileOutputStream(FILE_DATA);
 
-            ObjectOutputStream objekKeluar =
-                    new ObjectOutputStream(fileKeluar);
+        try (FileOutputStream fileKeluar =
+                     new FileOutputStream(FILE_DATA);
+             ObjectOutputStream objekKeluar =
+                     new ObjectOutputStream(fileKeluar)) {
 
             objekKeluar.writeObject(this);
-
-            objekKeluar.close();
-            fileKeluar.close();
 
             System.out.println(
                     "Data Karaoke berhasil disimpan ke " + FILE_DATA
@@ -301,24 +329,20 @@ public class ManajemenKaraoke implements Serializable {
     }
 
     public boolean muatDataDariFile() {
+
         File file = new File(FILE_DATA);
 
         if (!file.exists()) {
             return false;
         }
 
-        try {
-            FileInputStream fileMasuk =
-                    new FileInputStream(file);
-
-            ObjectInputStream objekMasuk =
-                    new ObjectInputStream(fileMasuk);
+        try (FileInputStream fileMasuk =
+                     new FileInputStream(file);
+             ObjectInputStream objekMasuk =
+                     new ObjectInputStream(fileMasuk)) {
 
             ManajemenKaraoke dataTersimpan =
                     (ManajemenKaraoke) objekMasuk.readObject();
-
-            objekMasuk.close();
-            fileMasuk.close();
 
             this.daftarRoom = dataTersimpan.daftarRoom;
             this.daftarPelanggan = dataTersimpan.daftarPelanggan;
@@ -348,8 +372,7 @@ public class ManajemenKaraoke implements Serializable {
             return false;
         }
     }
-    
-    
+
     public ArrayList<RoomKaraoke> getDaftarRoom() {
         return new ArrayList<>(daftarRoom);
     }
