@@ -1,4 +1,4 @@
-package com.mycompany.karaokesystem;
+package com.mycompany.karaokesystem.model;
 
 public interface DapatDipesan {
     void pesanRoom(int durasiJam);

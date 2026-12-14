@@ -4,92 +4,215 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="18"
-      prefWidth="760"
-      xmlns="http://javafx.com/javafx/27.0.1"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.mycompany.karaokesystem.FormPelangganController"
-      style="-fx-background-color: #F4F6FA;">
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.karaokesystem.controller.PelangganController"
+            prefWidth="1100"
+            prefHeight="720"
+            style="-fx-background-color: #f4f6f9;">
 
-    <padding>
-        <Insets top="30" right="35" bottom="30" left="35"/>
-    </padding>
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #263b5e;">
 
-    <Label text="FORM TAMBAH PELANGGAN"
-           style="-fx-font-size:25px;
-                  -fx-font-weight:bold;
-                  -fx-text-fill:#243B64;"/>
+            <padding>
+                <Insets top="22" right="25"
+                        bottom="22" left="25"/>
+            </padding>
 
-    <Label text="Silakan lengkapi data pelanggan baru."
-           style="-fx-font-size:13px;
-                  -fx-text-fill:#718096;"/>
+            <Label text="KARAOKE MANAGEMENT SYSTEM"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
 
-    <Separator/>
+            <Label text="Manajemen Data Pelanggan"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #dce6f5;"/>
 
-    <GridPane hgap="15" vgap="15">
-        <columnConstraints>
-            <ColumnConstraints minWidth="130"/>
-            <ColumnConstraints hgrow="ALWAYS"/>
-        </columnConstraints>
+        </VBox>
+    </top>
 
-        <Label text="ID Pelanggan" GridPane.rowIndex="0"/>
-        <TextField fx:id="tfId"
-                   promptText="Masukkan ID pelanggan"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="0"/>
+    <center>
+        <VBox spacing="16">
 
-        <Label text="Nama Pelanggan" GridPane.rowIndex="1"/>
-        <TextField fx:id="tfNama"
-                   promptText="Masukkan nama pelanggan"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="1"/>
+            <padding>
+                <Insets top="20" right="25"
+                        bottom="20" left="25"/>
+            </padding>
 
-        <Label text="Kategori" GridPane.rowIndex="2"/>
-        <ComboBox fx:id="cbKategori"
-                  promptText="Pilih kategori pelanggan"
-                  maxWidth="Infinity"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="2"/>
+            <Label text="FORM DATA PELANGGAN"
+                   style="-fx-font-size: 19px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263b5e;"/>
 
-        <Label text="Tanggal Daftar" GridPane.rowIndex="3"/>
-        <DatePicker fx:id="dpTanggal"
-                    maxWidth="Infinity"
-                    GridPane.columnIndex="1"
-                    GridPane.rowIndex="3"/>
+            <GridPane hgap="15" vgap="12">
 
-        <Label text="Catatan" GridPane.rowIndex="4"/>
-        <TextArea fx:id="taCatatan"
-                  promptText="Masukkan catatan pelanggan..."
-                  prefRowCount="3"
-                  wrapText="true"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="4"/>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
 
-        <Label text="Status" GridPane.rowIndex="5"/>
-        <CheckBox fx:id="cbAktif"
-                  text="Pelanggan Aktif"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="5"/>
-    </GridPane>
+                <Label text="ID Pelanggan"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="0"/>
 
-    <Label fx:id="lblPetunjuk"
-           text="Pastikan data pelanggan sudah benar."
-           wrapText="true"
-           style="-fx-text-fill:#718096;"/>
+                <TextField fx:id="tfId"
+                           promptText="Contoh: P001"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="0"/>
 
-    <HBox spacing="12" alignment="CENTER_LEFT">
-        <Button text="SIMPAN PELANGGAN"
-                onAction="#handleSimpan"
-                prefHeight="38"
-                style="-fx-background-color:#243B64;
-                       -fx-text-fill:white;
-                       -fx-font-weight:bold;"/>
-    </HBox>
+                <Label text="Nama Pelanggan"
+                       GridPane.columnIndex="2"
+                       GridPane.rowIndex="0"/>
 
-    <Label fx:id="lblStatus"
-           text="Siap menerima data pelanggan baru."
-           wrapText="true"
-           style="-fx-text-fill:#25834A;
-                  -fx-font-weight:bold;"/>
+                <TextField fx:id="tfNama"
+                           promptText="Masukkan nama pelanggan"
+                           GridPane.columnIndex="3"
+                           GridPane.rowIndex="0"/>
 
-</VBox>
+                <Label text="Kategori"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="1"/>
+
+                <ComboBox fx:id="cbKategori"
+                          promptText="Pilih kategori"
+                          maxWidth="Infinity"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1"/>
+
+                <Label text="Tanggal Daftar"
+                       GridPane.columnIndex="2"
+                       GridPane.rowIndex="1"/>
+
+                <DatePicker fx:id="dpTanggal"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="3"
+                            GridPane.rowIndex="1"/>
+
+                <Label text="Petugas"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="2"/>
+
+                <TextField fx:id="tfPetugas"
+                           promptText="Nama petugas"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="2"/>
+
+                <Label text="Status"
+                       GridPane.columnIndex="2"
+                       GridPane.rowIndex="2"/>
+
+                <CheckBox fx:id="cbAktif"
+                          text="Pelanggan Aktif"
+                          GridPane.columnIndex="3"
+                          GridPane.rowIndex="2"/>
+
+                <Label text="Catatan"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="3"/>
+
+                <TextArea fx:id="taCatatan"
+                          promptText="Masukkan catatan pelanggan"
+                          prefRowCount="3"
+                          wrapText="true"
+                          GridPane.columnIndex="1"
+                          GridPane.columnSpan="3"
+                          GridPane.rowIndex="3"/>
+
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="AKSI PELANGGAN"
+                   style="-fx-font-size: 15px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263b5e;"/>
+
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT">
+
+                <Button text="Tambah"
+                        onAction="#handleTambah"
+                        style="-fx-background-color: #198754;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Ubah"
+                        onAction="#handleUbah"
+                        style="-fx-background-color: #0d6efd;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Hapus"
+                        onAction="#handleHapus"
+                        style="-fx-background-color: #dc3545;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Cari Pelanggan"
+                        onAction="#handleCari"
+                        style="-fx-background-color: #6f42c1;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Bersihkan"
+                        onAction="#handleBersihkan"
+                        style="-fx-background-color: #6c757d;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="DAFTAR PELANGGAN"
+                   style="-fx-font-size: 17px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263b5e;"/>
+
+            <TableView fx:id="tabelPelanggan"
+                       VBox.vgrow="ALWAYS"
+                       prefHeight="300">
+
+                <columns>
+
+                    <TableColumn fx:id="kolomId"
+                                 text="ID Pelanggan"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="kolomNama"
+                                 text="Nama Pelanggan"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="kolomKategori"
+                                 text="Kategori"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="kolomTanggal"
+                                 text="Tanggal Daftar"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="kolomStatus"
+                                 text="Status Aktif"
+                                 prefWidth="130"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="Belum ada data pelanggan."/>
+                </placeholder>
+
+            </TableView>
+
+            <Label fx:id="lblStatus"
+                   text="Form siap digunakan."
+                   style="-fx-font-size: 12px;
+                          -fx-text-fill: #263b5e;
+                          -fx-font-weight: bold;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

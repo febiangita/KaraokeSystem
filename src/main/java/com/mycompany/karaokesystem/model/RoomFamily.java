@@ -1,4 +1,6 @@
-package com.mycompany.karaokesystem;
+package com.mycompany.karaokesystem.model;
+
+import com.mycompany.karaokesystem.model.RoomKaraoke;
 
 public class RoomFamily extends RoomKaraoke
         implements DapatDipesan, DapatDiberiRating {

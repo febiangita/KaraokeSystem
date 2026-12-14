@@ -1,11 +1,15 @@
-package com.mycompany.karaokesystem;
+package com.mycompany.karaokesystem.model;
 
-public class RoomRegular extends RoomKaraoke
+import com.mycompany.karaokesystem.model.DapatDiberiRating;
+import com.mycompany.karaokesystem.model.DapatDipesan;
+import com.mycompany.karaokesystem.model.RoomKaraoke;
+
+public class RoomVIP extends RoomKaraoke
         implements DapatDipesan, DapatDiberiRating {
 
     private String fasilitas;
 
-    public RoomRegular(String namaRoom, int kapasitas,
+    public RoomVIP(String namaRoom, int kapasitas,
             double hargaPerJam, String fasilitas) {
         super(namaRoom, kapasitas, hargaPerJam);
         this.setFasilitas(fasilitas);
@@ -19,7 +23,7 @@ public class RoomRegular extends RoomKaraoke
         if (fasilitas != null && !fasilitas.isEmpty()) {
             this.fasilitas = fasilitas;
         } else {
-            this.fasilitas = "Sound System";
+            this.fasilitas = "Sound System + TV";
         }
     }
 
@@ -30,7 +34,7 @@ public class RoomRegular extends RoomKaraoke
 
     @Override
     public void pesanRoom(int durasiJam) {
-        System.out.println("Room Regular dipesan selama "
+        System.out.println("Room VIP dipesan selama "
                 + durasiJam + " jam.");
         System.out.println("Total biaya: Rp"
                 + hitungBiaya(durasiJam));
@@ -39,7 +43,7 @@ public class RoomRegular extends RoomKaraoke
     @Override
     public void beriRating(int rating) {
         if (rating >= 1 && rating <= 5) {
-            System.out.println("Rating Room Regular: " + rating + "/5");
+            System.out.println("Rating Room VIP: " + rating + "/5");
         } else {
             System.out.println("Rating harus antara 1 sampai 5!");
         }
@@ -48,7 +52,7 @@ public class RoomRegular extends RoomKaraoke
     @Override
     public void tampilkanInfo() {
         System.out.printf("%-15s %-15s %-10d Rp%-10.0f %-20s%n",
-                getNamaRoom(), "Regular", getKapasitas(),
+                getNamaRoom(), "VIP", getKapasitas(),
                 getHargaPerJam(), fasilitas);
     }
 }

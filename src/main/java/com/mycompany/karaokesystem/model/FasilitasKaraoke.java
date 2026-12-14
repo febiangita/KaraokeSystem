@@ -1,4 +1,4 @@
-package com.mycompany.karaokesystem;
+package com.mycompany.karaokesystem.model;
 
 import java.io.Serializable;
 

@@ -1,34 +1,41 @@
 package com.mycompany.karaokesystem;
 
+import com.mycompany.karaokesystem.model.RoomVIP;
+import com.mycompany.karaokesystem.model.DapatDiberiRating;
+import com.mycompany.karaokesystem.model.DapatDipesan;
+import com.mycompany.karaokesystem.model.TransaksiPemesanan;
+import com.mycompany.karaokesystem.model.RoomFamily;
+import com.mycompany.karaokesystem.model.RoomRegular;
+import com.mycompany.karaokesystem.model.RoomKaraoke;
+import com.mycompany.karaokesystem.model.KaraokeException;
+import com.mycompany.karaokesystem.model.ManajemenKaraoke;
+import com.mycompany.karaokesystem.model.Pelanggan;
+import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class KaraokeSystem {
 
     private static final Scanner scanner = new Scanner(System.in);
-    private static final ManajemenKaraoke manajemen =
-            new ManajemenKaraoke();
+    private static final ManajemenKaraoke manajemen = new ManajemenKaraoke();
 
-    public static void validasiNama(String nama)
-            throws KaraokeException {
+    public static void validasiNama(String nama) throws KaraokeException {
         if (nama == null || nama.trim().isEmpty()) {
             throw new KaraokeException("Nama tidak boleh kosong.");
         }
     }
 
-    public static RoomKaraoke cariRoom(String nama)
-            throws KaraokeException {
+    public static RoomKaraoke cariRoom(String nama) throws KaraokeException {
         validasiNama(nama);
         return manajemen.cariRoom(nama);
     }
 
-    public static Pelanggan cariPelanggan(String id)
-            throws KaraokeException {
+    public static Pelanggan cariPelanggan(String id) throws KaraokeException {
         validasiNama(id);
         return manajemen.cariPelanggan(id);
     }
 
-    private static void isiDataAwal() throws KaraokeException {
+    private static void isiDataAwal() throws KaraokeException, IOException {
         manajemen.isiDataAwal();
     }
 
@@ -36,7 +43,7 @@ public class KaraokeSystem {
         manajemen.lihatSemuaRoom();
     }
 
-    private static void tambahRoom() throws KaraokeException {
+    private static void tambahRoom() throws KaraokeException, IOException {
         System.out.println("\n1. Room Regular");
         System.out.println("2. Room VIP");
         System.out.println("3. Room Family");
@@ -96,9 +103,7 @@ public class KaraokeSystem {
         room.tampilkanInfo();
     }
 
-    private static void simulasiDynamicBinding()
-            throws KaraokeException {
-
+    private static void simulasiDynamicBinding() throws KaraokeException {
         if (manajemen.getJumlahRoom() == 0) {
             throw new KaraokeException("Belum ada data room.");
         }
@@ -110,7 +115,7 @@ public class KaraokeSystem {
         }
     }
 
-    private static void pesanRoom() throws KaraokeException {
+    private static void pesanRoom() throws KaraokeException, IOException {
         System.out.print("Masukkan nama room: ");
         String nama = scanner.nextLine();
 
@@ -141,7 +146,7 @@ public class KaraokeSystem {
     }
 
     private static void transaksiPemesanan()
-            throws KaraokeException {
+            throws KaraokeException, IOException {
 
         System.out.println("\n=== ASSOCIATION ===");
         manajemen.lihatSemuaPelanggan();
@@ -181,7 +186,7 @@ public class KaraokeSystem {
         );
     }
 
-    private static void beriRating() throws KaraokeException {
+    private static void beriRating() throws KaraokeException, IOException {
         System.out.print("Masukkan nama room: ");
         String nama = scanner.nextLine();
 
@@ -211,7 +216,7 @@ public class KaraokeSystem {
     }
 
     private static void tambahPelanggan()
-            throws KaraokeException {
+            throws KaraokeException, IOException {
 
         System.out.print("ID pelanggan: ");
         String id = scanner.nextLine().trim();
@@ -224,9 +229,7 @@ public class KaraokeSystem {
         manajemen.tambahPelanggan(new Pelanggan(id, nama));
     }
 
-    private static void cariPelangganMenu()
-            throws KaraokeException {
-
+    private static void cariPelangganMenu() throws KaraokeException {
         System.out.print("Masukkan ID pelanggan: ");
         String id = scanner.nextLine().trim();
 
@@ -244,18 +247,19 @@ public class KaraokeSystem {
 
     public static void main(String[] args) {
 
-        boolean dataAda = manajemen.muatDataDariFile();
+        try {
+            boolean dataAda = manajemen.muatDataDariFile();
 
-        if (!dataAda) {
-            try {
+            if (!dataAda) {
                 isiDataAwal();
                 manajemen.simpanDataKeFile();
-            } catch (KaraokeException e) {
-                System.out.println(
-                        "Gagal mengisi data awal: " + e.getMessage()
-                );
-                return;
             }
+
+        } catch (IOException | ClassNotFoundException | KaraokeException e) {
+            System.out.println(
+                    "Gagal menyiapkan data: " + e.getMessage()
+            );
+            return;
         }
 
         boolean berjalan = true;
@@ -322,20 +326,23 @@ public class KaraokeSystem {
                         break;
                     case 12:
                         manajemen.simpanDataKeFile();
+                        System.out.println("Data berhasil disimpan.");
                         break;
                     case 13:
                         if (!manajemen.muatDataDariFile()) {
                             System.out.println("Data tidak dapat dimuat.");
+                        } else {
+                            System.out.println("Data berhasil dimuat.");
                         }
                         break;
                     case 14:
                         manajemen.bacaLogTransaksi();
                         break;
                     case 15:
-                        manajemen.simpanDataKeFile();
                         manajemen.catatAktivitas(
                                 "Program Karaoke System ditutup."
                         );
+                        manajemen.simpanDataKeFile();
                         berjalan = false;
                         System.out.println("Program selesai.");
                         break;
@@ -351,6 +358,11 @@ public class KaraokeSystem {
 
             } catch (KaraokeException e) {
                 System.out.println("Error: " + e.getMessage());
+
+            } catch (IOException | ClassNotFoundException e) {
+                System.out.println(
+                        "Error penyimpanan data: " + e.getMessage()
+                );
 
             } finally {
                 System.out.println("Proses menu selesai.");
