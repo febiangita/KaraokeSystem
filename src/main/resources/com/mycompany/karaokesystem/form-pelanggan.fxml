@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18"
+      prefWidth="760"
+      xmlns="http://javafx.com/javafx/27.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.karaokesystem.FormPelangganController"
+      style="-fx-background-color: #F4F6FA;">
+
+    <padding>
+        <Insets top="30" right="35" bottom="30" left="35"/>
+    </padding>
+
+    <Label text="FORM TAMBAH PELANGGAN"
+           style="-fx-font-size:25px;
+                  -fx-font-weight:bold;
+                  -fx-text-fill:#243B64;"/>
+
+    <Label text="Silakan lengkapi data pelanggan baru."
+           style="-fx-font-size:13px;
+                  -fx-text-fill:#718096;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="ID Pelanggan" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfId"
+                   promptText="Masukkan ID pelanggan"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Nama Pelanggan" GridPane.rowIndex="1"/>
+        <TextField fx:id="tfNama"
+                   promptText="Masukkan nama pelanggan"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Kategori" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbKategori"
+                  promptText="Pilih kategori pelanggan"
+                  maxWidth="Infinity"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="2"/>
+
+        <Label text="Tanggal Daftar" GridPane.rowIndex="3"/>
+        <DatePicker fx:id="dpTanggal"
+                    maxWidth="Infinity"
+                    GridPane.columnIndex="1"
+                    GridPane.rowIndex="3"/>
+
+        <Label text="Catatan" GridPane.rowIndex="4"/>
+        <TextArea fx:id="taCatatan"
+                  promptText="Masukkan catatan pelanggan..."
+                  prefRowCount="3"
+                  wrapText="true"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="4"/>
+
+        <Label text="Status" GridPane.rowIndex="5"/>
+        <CheckBox fx:id="cbAktif"
+                  text="Pelanggan Aktif"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <Label fx:id="lblPetunjuk"
+           text="Pastikan data pelanggan sudah benar."
+           wrapText="true"
+           style="-fx-text-fill:#718096;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="SIMPAN PELANGGAN"
+                onAction="#handleSimpan"
+                prefHeight="38"
+                style="-fx-background-color:#243B64;
+                       -fx-text-fill:white;
+                       -fx-font-weight:bold;"/>
+    </HBox>
+
+    <Label fx:id="lblStatus"
+           text="Siap menerima data pelanggan baru."
+           wrapText="true"
+           style="-fx-text-fill:#25834A;
+                  -fx-font-weight:bold;"/>
+
+</VBox>
